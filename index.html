@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive 3D Birthday Celebration">
+  <title>Happy Birthday!</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Scene 1: Envelope -->
+    <section id="envelope-scene" class="scene active" aria-hidden="false">
+      <div class="scene-3d">
+        <div class="envelope-container" role="button" tabindex="0" aria-label="Open birthday envelope">
+          <div class="envelope">
+            <div class="envelope-flap"></div>
+            <div class="envelope-body">
+              <div class="wax-seal">
+                <span class="seal-text">Happy Birthday</span>
+              </div>
+            </div>
+            <div class="envelope-shadow"></div>
+          </div>
+          <p class="envelope-label">Click to Open</p>
+          <p class="envelope-hint">Tap or click to open</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 2: Cake & Countdown -->
+    <section id="cake-scene" class="scene" aria-hidden="true">
+      <div class="scene-3d">
+        <div class="cake-container">
+          <div class="cake-stage">
+            <div class="cake" role="img" aria-label="3D birthday cake with candle">
+              <div class="cake-plate"></div>
+              <div class="cake-plate-rim"></div>
+              <div class="cake-tier tier-bottom">
+                <div class="tier-side"></div>
+                <div class="tier-frosting"></div>
+                <div class="tier-decoration"></div>
+                <div class="tier-inner"></div>
+              </div>
+              <div class="cake-tier tier-middle">
+                <div class="tier-side"></div>
+                <div class="tier-frosting"></div>
+                <div class="tier-decoration"></div>
+                <div class="tier-inner"></div>
+              </div>
+              <div class="cake-tier tier-top">
+                <div class="tier-side"></div>
+                <div class="tier-frosting"></div>
+                <div class="tier-decoration"></div>
+                <div class="tier-inner"></div>
+              </div>
+              <div class="cake-topper"></div>
+              <div class="candle" id="candle">
+                <div class="candle-body"></div>
+                <div class="candle-wick"></div>
+                <div class="flame" id="flame">
+                  <div class="flame-core"></div>
+                  <div class="flame-inner"></div>
+                  <div class="flame-glow"></div>
+                  <div class="flame-halo"></div>
+                  <div class="flame-particles"></div>
+                </div>
+                <div class="smoke" id="smoke"></div>
+              </div>
+              <div class="cake-sprinkles"></div>
+              <div class="cake-glint"></div>
+            </div>
+            <div class="cake-reflection"></div>
+          </div>
+          <div class="countdown-container">
+            <p class="countdown-label" id="countdown-label">Blow the candle in <span id="countdown-number">10</span> seconds</p>
+            <div class="countdown-progress" aria-hidden="true">
+              <div class="countdown-bar" id="countdown-bar"></div>
+            </div>
+          </div>
+          <p class="cake-hint" id="cake-hint">Click the flame or wait for countdown</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 3: Celebration -->
+    <section id="celebration-scene" class="scene" aria-hidden="true">
+      <div class="scene-3d">
+        <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+        <div class="celebration-sparkles" id="celebration-sparkles" aria-hidden="true"></div>
+        <div class="celebration-content">
+          <h1 class="main-wish" id="main-wish" aria-live="polite">
+            <span class="wish-letter">H</span>
+            <span class="wish-letter">a</span>
+            <span class="wish-letter">p</span>
+            <span class="wish-letter">p</span>
+            <span class="wish-letter">y</span>
+            <span class="wish-letter space"></span>
+            <span class="wish-letter">B</span>
+            <span class="wish-letter">i</span>
+            <span class="wish-letter">r</span>
+            <span class="wish-letter">t</span>
+            <span class="wish-letter">h</span>
+            <span class="wish-letter">d</span>
+            <span class="wish-letter">a</span>
+            <span class="wish-letter">y</span>
+            <span class="wish-letter">!</span>
+          </h1>
+          <div class="secondary-wishes" id="secondary-wishes" aria-live="polite"></div>
+          <button class="replay-btn" id="replay-btn" aria-label="Replay celebration">Celebrate Again</button>
+        </div>
+        <div class="balloons-container" id="balloons-container" aria-hidden="true"></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
